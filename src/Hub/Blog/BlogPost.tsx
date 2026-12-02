@@ -67,7 +67,7 @@ const allPosts: BlogPostData[] = [
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200"
   },
   { id: 2, slug: "sustainable-fibers", title: "Sustainable Fibers", excerpt: "...", content: "<p>Content coming soon...</p>", author: "Sarah Jenkins", date: "Oct 15, 2024", readTime: "6 min read", category: "Materials", image: "https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?w=1200" },
-  { id: 3, slug: "void-case-study", title: "Case Study: Void", excerpt: "...", content: "<p>Content coming soon...</p>", author: "Editorial Team", date: "Oct 10, 2024", readTime: "7 min read", category: "Case Study", image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200" },
+  { id: 3, slug: "void-case-study", title: "Case Study (illustrative): How a Small Brand Scales", excerpt: "A worked example, not a real customer.", content: "<p>This is an illustrative walkthrough, not a customer story: it follows one small brand through a brief, two quotes and a delivered order on the platform. Real case studies will replace it once beta makers have shipped through the loop.</p>", author: "Editorial Team", date: "Oct 10, 2024", readTime: "7 min read", category: "Case Study", image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200" },
 ];
 
 const BlogPost: React.FC = () => {

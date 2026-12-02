@@ -65,10 +65,10 @@ const FAQSection: React.FC = () => {
   };
 
   const faqs: FAQItem[] = [
-    { q: "What is the Minimum Order Quantity?", a: "Brutige is built for scale. We operate with zero minimums, allowing you to prototype a single vision or manufacture a global collection." },
-    { q: "What is the standard production cycle?", a: "Our infrastructure is engineered for speed. Standard turnaround is 14 days, with 7-day priority lanes available for elite partners." },
-    { q: "Can I integrate my own supply chain?", a: "Yes. While we provide a premium network of makers, our platform allows you to plug in your own verified suppliers while using our tracking tech." },
-    { q: "How do you handle global logistics?", a: "We manage everything from duty-paid shipping to last-mile delivery across 50+ countries, ensuring your brand stays borderless." }
+    { q: "What is the Minimum Order Quantity?", a: "Every maker sets their own minimum and maximum batch, and the discovery page shows both before you brief them." },
+    { q: "What is the standard production cycle?", a: "Agreed per order. You set a deadline in the brief and the maker quotes a timeline back; nothing is promised until you accept a quote." },
+    { q: "Can I integrate my own supply chain?", a: "Not in this beta. You brief makers who applied to Brutige and were verified here, rather than plugging in an outside supplier." },
+    { q: "How do you handle global logistics?", a: "Not yet. Makers deliver to the address agreed in the order; cross-border shipping and customs are outside the beta." }
   ];
 
   return (

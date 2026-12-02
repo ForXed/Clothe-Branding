@@ -640,7 +640,7 @@ const MakerApplication: React.FC<MakerApplicationProps> = ({ notify }) => {
         </div>
 
         <div className={styles.brandFooter}>
-          <p>Verified makers only. Quality guaranteed.</p>
+          <p>Every application is reviewed by hand. Verified makers only.</p>
         </div>
       </div>
     </div>

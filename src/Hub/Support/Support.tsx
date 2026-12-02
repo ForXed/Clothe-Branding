@@ -30,7 +30,7 @@ const topicsData: Topic[] = [
     { id: 202, title: 'Size Chart Guide', content: 'Our sizes run true to streetwear standards.' }
   ]},
   { id: 3, category: 'Billing', title: 'Billing & Payments', desc: 'Invoices, payment methods, and refunds.', icon: <DollarIcon />, articles: [
-    { id: 301, title: 'Refund Policy', content: 'Custom production items are non-refundable once manufacturing begins.' },
+    { id: 301, title: 'Refund Policy', content: 'Refunds follow the Custom Order Policy: a missed timeline can be cancelled for a refund, and a delivered item that differs from the approved spec goes to platform mediation for a remake or partial refund. In this beta no money moves, so resolutions are recorded rather than paid out.' },
     { id: 302, title: 'Invoice Requests', content: 'All invoices are automatically emailed to your registered address.' }
   ]},
   { id: 4, category: 'Product', title: 'Product Care', desc: 'How to wash and maintain your garments.', icon: <BoxIcon />, articles: [

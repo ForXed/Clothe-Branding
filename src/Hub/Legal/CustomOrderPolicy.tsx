@@ -60,14 +60,14 @@ const CustomOrderPolicy: React.FC = () => {
         <div className={styles.mainText}>
           <header className={styles.header}>
             <h1 className={styles.title}>Custom Order Policy</h1>
-            <p className={styles.updated}>Last Updated: October 24, 2024</p>
+            <p className={styles.updated}>Last Updated: December 2, 2026</p>
             <div className={styles.alertBox}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10"/>
                 <path d="M12 16v-4"/>
                 <path d="M12 8h.01"/>
               </svg>
-              <p>By placing a custom order, you agree to these specific terms in addition to our general Terms of Service.</p>
+              <p>By placing a custom order, you agree to these specific terms in addition to our general Terms of Service. This is a beta draft: no money is collected yet, so every refund and penalty below describes the intended policy rather than a payment the platform can currently execute.</p>
             </div>
           </header>
 
@@ -186,7 +186,7 @@ const CustomOrderPolicy: React.FC = () => {
             </div>
 
             <h3>Refund Timeline</h3>
-            <p>All approved refunds are processed within <strong>7-14 business days</strong> to your original payment method.</p>
+            <p>Once a payment partner is live, approved refunds will be processed within <strong>7-14 business days</strong> to the original payment method. During the beta a resolution is recorded against the order and nothing is transferred.</p>
           </section>
 
           <section id="disputes" ref={(el) => { sectionRefs.current.disputes = el; }} className={styles.section}>
