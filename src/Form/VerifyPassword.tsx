@@ -164,6 +164,12 @@ const VerifyPassword: React.FC<VerifyPasswordProps> = ({ notify }) => {
           </p>
 
           {!tokenFromUrl && (
+            <p className={styles.deliveryHint}>
+              Not seeing it? Check your spam, and the Promotions or Updates tabs.
+            </p>
+          )}
+
+          {!tokenFromUrl && (
             <form className={styles.form} onSubmit={handleVerify}>
               <div className={styles.otpContainer}>
                 {otp.map((digit, index) => (
