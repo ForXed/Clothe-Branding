@@ -67,14 +67,14 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
       {/* 1. STUDIO TICKER */}
       <div className={styles.ticker}>
         <div className={styles.tickerTrack}>
-          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Free shipping on orders over ₦50,000</span>
-          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> New makers joining daily from Lagos to Abuja</span>
-          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Secure escrow payments protect every order</span>
-          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Track your custom orders in real-time</span>
-          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Free shipping on orders over ₦50,000</span>
-          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> New makers joining daily from Lagos to Abuja</span>
-          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Secure escrow payments protect every order</span>
-          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Track your custom orders in real-time</span>
+          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Beta: escrow is simulated — no card is charged</span>
+          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Every maker is reviewed and verified by hand</span>
+          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Order status and events, tracked end to end</span>
+          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Built for brands producing with Nigerian makers</span>
+          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Beta: escrow is simulated — no card is charged</span>
+          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Every maker is reviewed and verified by hand</span>
+          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Order status and events, tracked end to end</span>
+          <span className={styles.tickerItem}><span className={styles.tickerDot}>•</span> Built for brands producing with Nigerian makers</span>
         </div>
       </div>
 

@@ -52,7 +52,7 @@ const Terms: React.FC = () => {
           <section id="brands" ref={(el) => { sectionRefs.current.brands = el; }} className={styles.section}><h2>3. For Brands (Customers)</h2><p>As a Brand, you use Brutige to source manufacturers.</p></section>
           <section id="makers" ref={(el) => { sectionRefs.current.makers = el; }} className={styles.section}><h2>4. For Makers (Providers)</h2><p>As a Maker, you use Brutige to showcase your capabilities.</p></section>
           <section id="ip" ref={(el) => { sectionRefs.current.ip = el; }} className={styles.section}><h2>5. Intellectual Property</h2><p>Brands retain all ownership of their designs.</p></section>
-          <section id="payments" ref={(el) => { sectionRefs.current.payments = el; }} className={styles.section}><h2>6. Payments & Escrow</h2><p>Brutige uses a secure escrow system.</p></section>
+          <section id="payments" ref={(el) => { sectionRefs.current.payments = el; }} className={styles.section}><h2>6. Payments &amp; Escrow</h2><p>Brutige runs a simulated escrow during this beta: paying an order marks the funds as held inside the platform and releases them when the buyer confirms delivery, but no money moves and no card is charged until a payment partner is live. This section will be replaced before money is accepted.</p></section>
           <section id="liability" ref={(el) => { sectionRefs.current.liability = el; }} className={styles.section}><h2>7. Liability & Disputes</h2><p>Brutige acts as a facilitator.</p></section>
           <section id="termination" ref={(el) => { sectionRefs.current.termination = el; }} className={styles.section}><h2>8. Termination</h2><p>We reserve the right to suspend your account.</p></section>
 

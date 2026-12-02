@@ -21,8 +21,8 @@ const LandingPageHero: React.FC = () => {
             </div>
             
             <div className={styles.stats}>
-                <div><strong>12k+</strong><br/><span>Makers</span></div>
-                <div><strong>400+</strong><br/><span>Fabrics</span></div>
+                <div><strong>Beta</strong><br/><span>Stage</span></div>
+                <div><strong>NGN</strong><br/><span>Pricing</span></div>
             </div>
         </div>
         

@@ -32,30 +32,9 @@ const LandingPageCommunity: React.FC = () => {
       }
     });
 
-    // 2. GSAP Number Counting Effect
-    const stats = gsap.utils.toArray<HTMLElement>(`.${styles.number}`);
-    stats.forEach((stat) => {
-      const targetValue = parseInt(stat.getAttribute('data-target') || '0', 10);
-      const suffix = stat.getAttribute('data-suffix') || '';
-      
-      // 👇 THE FIX: Animate a dummy object instead of the DOM element directly
-      const counter = { val: 0 };
-      
-      gsap.to(counter, {
-        val: targetValue,
-        duration: 2.5,
-        ease: "power2.out",
-        snap: { val: 1 }, // Ensures whole numbers
-        scrollTrigger: {
-          trigger: stat,
-          start: "top 90%",
-        },
-        onUpdate: () => {
-          // Safely update the DOM with the rounded number + suffix
-          stat.innerText = Math.ceil(counter.val) + suffix;
-        }
-      });
-    });
+    // The counters used to animate from zero, which left the section reading "0" until
+    // the scroll trigger fired (and for good in a headless render). The numbers are small
+    // and factual, so they are written straight into the markup instead.
   }, { scope: sectionRef });
 
   return (
@@ -63,22 +42,22 @@ const LandingPageCommunity: React.FC = () => {
         <div ref={containerRef} className={styles.container}>
             <h2 className={styles.heading}>The Infrastructure <br/> of Fashion</h2>
             <p className={styles.subtext}>
-                Powering the next generation of global brands. 
-                From sketch to storefront, we handle the heavy lifting.
+                Built for Nigerian production first: one brief, one quote, one order, one escrow,
+                tracked end to end. The beta is small and every maker is reviewed by hand.
             </p>
 
             <div className={styles.statsGrid}>
                 <div className={styles.statItem}>
-                    <span className={styles.number} data-target="2000" data-suffix="+">0+</span>
-                    <span className={styles.label}>Brands Launched</span>
+                    <span className={styles.number} data-target="6" data-suffix="">6</span>
+                    <span className={styles.label}>Order statuses tracked</span>
                 </div>
                 <div className={styles.statItem}>
-                    <span className={styles.number} data-target="14" data-suffix="">0</span>
-                    <span className={styles.label}>Days Turnaround</span>
+                    <span className={styles.number} data-target="100" data-suffix="%">100%</span>
+                    <span className={styles.label}>Makers reviewed by hand</span>
                 </div>
                 <div className={styles.statItem}>
-                    <span className={styles.number} data-target="50" data-suffix="+">0+</span>
-                    <span className={styles.label}>Countries Shipped</span>
+                    <span className={styles.number} data-target="0" data-suffix="">0</span>
+                    <span className={styles.label}>Cards charged in beta</span>
                 </div>
             </div>
         </div>

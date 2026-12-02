@@ -44,7 +44,7 @@ const faqData: FAQItem[] = [
     id: 6,
     category: 'Billing',
     question: 'What payment methods do you accept?',
-    answer: 'We accept major credit cards, bank transfers, and secure escrow payments via our platform. For large enterprise orders, net-30 terms may be available upon credit approval.'
+    answer: 'Not yet. Payments are not live in this beta: paying an order marks the escrow as funded inside the platform so the whole flow can be walked, but no card is charged and no money moves. When a payment partner is live, this answer will list the accepted methods.'
   }
 ];
 
