@@ -11,7 +11,7 @@
 // sign-in" with no way out. Now every attempt is time-boxed, retried once (the
 // cookie can land a beat after the redirect), and the page always ends in a state
 // that has a button on it.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { useAuth } from '../auth/AuthContext';
@@ -29,14 +29,14 @@ const OAuthCallback: React.FC = () => {
   const [phase, setPhase] = useState<Phase>('working');
   const [message, setMessage] = useState<string>('Finishing sign-in…');
   const [attempt, setAttempt] = useState(0);
-  const started = useRef(false);
 
   const backendError = searchParams.get('error');
 
+  // No "already started" ref here on purpose. React StrictMode mounts effects
+  // twice in development: a ref guard let the second (real) run return early while
+  // the first had already been cancelled, which left the page on "Finishing
+  // sign-in" forever. Each run owns a local `cancelled` flag instead.
   useEffect(() => {
-    if (started.current) return;
-    started.current = true;
-
     if (backendError) {
       setPhase('failed');
       setMessage('Google sign-in was cancelled or refused.');
@@ -108,7 +108,6 @@ const OAuthCallback: React.FC = () => {
         <button
           type="button"
           onClick={() => {
-            started.current = false;
             setPhase('working');
             setMessage('Finishing sign-in…');
             setAttempt((n) => n + 1);
