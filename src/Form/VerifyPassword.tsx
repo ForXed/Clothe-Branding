@@ -4,6 +4,8 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { TextPlugin } from 'gsap/TextPlugin';
 import { authService } from '../services/authService';
+import { useAuth } from '../auth/AuthContext';
+import { homePathFor } from '../auth/homePath';
 import styles from './VerifyPassword.module.css';
 
 gsap.registerPlugin(TextPlugin);
@@ -26,6 +28,7 @@ const VerifyPassword: React.FC<VerifyPasswordProps> = ({ notify }) => {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { refresh } = useAuth();
 
   // Check if there's a token in the URL (from email link verification)
   const tokenFromUrl = searchParams.get('token');
@@ -72,9 +75,13 @@ const VerifyPassword: React.FC<VerifyPasswordProps> = ({ notify }) => {
     setIsLoading(true);
     setError('');
     try {
+      // The API sets the access and refresh cookies on this response, so the
+      // account is already signed in: ask /me who it is and go straight in
+      // instead of sending people back to a login form they do not need.
       await authService.verifyEmail({ otp: token });
-      if (notify) notify('Email verified successfully! You can now sign in.', 'success');
-      setTimeout(() => navigate('/login'), 1500);
+      const me = await refresh().catch(() => null);
+      if (notify) notify('Email verified. You are signed in.', 'success');
+      navigate(me ? homePathFor(me) : '/login', { replace: true });
     } catch (err: any) {
       const message = err.response?.data?.message || 'Verification failed. The link may have expired.';
       setError(message);
@@ -138,8 +145,9 @@ const VerifyPassword: React.FC<VerifyPasswordProps> = ({ notify }) => {
     setError('');
     try {
       await authService.verifyEmail({ otp: fullCode });
-      if (notify) notify('Email verified successfully! You can now sign in.', 'success');
-      setTimeout(() => navigate('/login'), 1500);
+      const me = await refresh().catch(() => null);
+      if (notify) notify('Email verified. You are signed in.', 'success');
+      navigate(me ? homePathFor(me) : '/login', { replace: true });
     } catch (err: any) {
       const message = err.response?.data?.message || 'Invalid code. Please check and try again.';
       setError(message);

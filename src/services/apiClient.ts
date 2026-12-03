@@ -119,6 +119,9 @@ const apiClient = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,
   headers: { Accept: 'application/json' },
+  // Nothing may hang forever: a cold Spring Boot start takes 30-95 s, so 30 s is
+  // generous for a real request and short enough to fail visibly.
+  timeout: 30_000,
   // Do not set Content-Type globally: axios must be free to set
   // multipart/form-data (with its boundary) for uploads.
 });
