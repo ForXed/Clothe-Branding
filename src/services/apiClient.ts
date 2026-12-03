@@ -104,7 +104,7 @@ export function toApiError(error: unknown): ApiError {
 
   if (axiosError.code === 'ERR_NETWORK') {
     return new ApiError(
-      "Can't reach the server. Is the backend running on port 8080?",
+      "We could not reach the server. Check your connection and try again.",
       { code: 'NETWORK_ERROR' },
     );
   }

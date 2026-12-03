@@ -51,10 +51,10 @@ const LandingPageMasonryHero: React.FC = () => {
                 <button type="button" className={styles.searchButton}>Search</button>
             </div>
 
-            {/* 👇 Added type="button" */}
-            <button type="button" className={styles.ctaButton}>
+            {/* The hero's one action is the funnel: join the list. */}
+            <a href="#waitlist" className={styles.ctaButton}>
                 Start Designing Now &rarr;
-            </button>
+            </a>
         </div>
     </section>
   );

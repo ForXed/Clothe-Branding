@@ -12,6 +12,7 @@ import InfrastructureHero from './LandingPageHero/LandingPageHero';
 import DesignerSection from './LandingPageDesigner/LandingPageDesigner';
 import ShowcaseGrid from './LandingPageGrid/LandingPageGrid';
 import FAQSection from './FAQSection/FAQSection';
+import Waitlist from './LandingPageWaitlist/LandingPageWaitlist';
 import Footer from './LandingFooter/LandingPageFooter';
 
 // Background & Concept Components
@@ -61,6 +62,7 @@ const LandingPage: React.FC = () => {
                 <InfrastructureHero />
                 <DesignerSection />
                 <ShowcaseGrid />
+                <Waitlist />
                 <FAQSection />
                 <Footer />
             </main>
