@@ -11,7 +11,6 @@ import image7 from '../../assets/image7.jpg';
 import image8 from '../../assets/image8.jpg';
 import image9 from '../../assets/image9.jpg';
 import image10 from '../../assets/image10.jpg';
-import image1 from '../../assets/image1.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,7 +29,6 @@ const items: GridItem[] = [
   { size: 'small', src: image8, title: "Sustainable Fiber" },
   { size: 'tall', src: image9, title: "Luxury Basics" },
   { size: 'small', src: image10, title: "Techwear Infrastructure" },
-  { size: 'wide', src: image1, title: "Modern Heritage" },
 ];
 
 const LandingPageGrid: React.FC = () => {
@@ -87,15 +85,19 @@ const LandingPageGrid: React.FC = () => {
   return (
     <section className={styles.wrapper}>
       <div className={styles.header}>
-        <h2 className={styles.title}>Selected Works <br/> <span className={styles.outline}>By Our Makers</span></h2>
-        <p className={styles.subtitle}>Curated fashion and branding projects built on Brutige infrastructure.</p>
+        <h2 className={styles.title}>What Gets Made <br/> <span className={styles.outline}>On Brutige</span></h2>
+        <p className={styles.subtitle}>
+          Prints, blanks, private label and small-batch runs. Photographed examples, not customer stories.
+        </p>
       </div>
 
       <div ref={containerRef} className={styles.gridContainer}>
         {items.map((item, index) => (
           <div key={index} className={`${styles.card} ${styles[item.size]}`}>
             <div className={styles.frame}></div>
-            <img src={item.src} alt={item.title} className={styles.image} />
+            {/* Decorative: the caption below carries the meaning, and the photographs
+                are examples rather than a named collection. */}
+            <img src={item.src} alt="" aria-hidden="true" className={styles.image} />
             <div className={styles.minimalLabel}>
               {item.title}
             </div>

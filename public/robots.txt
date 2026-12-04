@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# The app behind the sign-in, and the API, are not for crawlers.
+Disallow: /admin
+Disallow: /studio
+Disallow: /platform
+Disallow: /api
+Disallow: /oauth
+Disallow: /oauth2
+Disallow: /login/oauth2
+
+Sitemap: https://brutige.name.ng/sitemap.xml
