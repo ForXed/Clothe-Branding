@@ -14,6 +14,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/admin/makers", label: "Makers" },
   { to: "/admin/disputes", label: "Disputes" },
   { to: "/admin/orders", label: "Orders" },
+  { to: "/admin/waitlist", label: "Waitlist" },
   { to: "/admin/users", label: "Users" },
 ];
 
