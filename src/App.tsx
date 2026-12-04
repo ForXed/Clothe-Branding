@@ -45,6 +45,7 @@ const DisputeDetail = lazy(() => import('./Admin/Disputes/DisputeDetail'));
 const OrderList = lazy(() => import('./Admin/Orders/OrderList'));
 const AdminOrderDetail = lazy(() => import('./Admin/Orders/AdminOrderDetail'));
 const UserList = lazy(() => import('./Admin/Users/UserList'));
+const WaitlistList = lazy(() => import('./Admin/Waitlist/WaitlistList'));
 
 // Global Infrastructure Components
 import Preloader from './Homepage/Preloader/Preloader';
@@ -170,6 +171,7 @@ const AppRoutes: React.FC<AppRoutesProps> = ({
           <Route path="disputes/:orderId" element={<DisputeDetail />} />
           <Route path="orders" element={<OrderList />} />
                 <Route path="orders/:orderId" element={<AdminOrderDetail />} />
+          <Route path="waitlist" element={<WaitlistList />} />
           <Route path="users" element={<UserList />} />
         </Route>
 

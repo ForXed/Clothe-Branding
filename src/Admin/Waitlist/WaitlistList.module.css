@@ -1,0 +1,146 @@
+/* src/Admin/Waitlist/WaitlistList.module.css */
+/* Same brutalist language as the maker queue: sharp corners, Inter, theme vars. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap");
+
+.container {
+  max-width: 900px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--brut-text, #000);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--brut-muted, #666);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.button {
+  font-family: "Inter", sans-serif;
+  font-weight: 900;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 9px 14px;
+  border: 1.5px solid var(--brut-border, #000);
+  border-radius: 0;
+  background: var(--brut-card, #fff);
+  color: var(--brut-text, #000);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--brut-text, #000);
+  color: var(--brut-bg, #fff);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.summary {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border: 1.5px solid var(--brut-border, #000);
+  background: var(--brut-bg, #f5f5f5);
+  font-size: 0.82rem;
+  color: var(--brut-muted, #666);
+}
+
+.summary strong {
+  color: var(--brut-text, #000);
+  font-weight: 900;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  border: 1.5px solid var(--brut-border, #000);
+  background: var(--brut-card, #fff);
+  padding: 16px 20px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.rowIdentity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.rowName {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brut-text, #000);
+  word-break: break-all;
+}
+
+.badge {
+  font-family: "Inter", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  color: #fff;
+  border-radius: 0;
+}
+
+.rowMeta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--brut-muted, #666);
+}
+
+.empty {
+  border: 1.5px dashed var(--brut-border, #000);
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--brut-muted, #666);
+  font-size: 0.9rem;
+}
+
+.error {
+  border: 1.5px solid #b00020;
+  color: #b00020;
+  padding: 18px 20px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}

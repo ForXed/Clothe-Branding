@@ -10,6 +10,7 @@ import { toPage } from "../types/common";
 import type { Page, PageParams } from "../types/common";
 import type { ProductionOrder } from "../types/order";
 import type { MakerSummary } from "../types/maker";
+import type { WaitlistSignup } from "../types/waitlist";
 import type {
   AdminDashboardStats,
   DisputeRecord,
@@ -49,6 +50,16 @@ export const adminService = {
       input,
     );
     return response.data;
+  },
+
+  /** GET /admin/waitlist — everyone who asked for an invite, newest first. */
+  async listWaitlist(
+    params: PageParams = {},
+  ): Promise<Page<WaitlistSignup>> {
+    const response = await apiClient.get("/admin/waitlist", {
+      params: { page: params.page, size: params.size },
+    });
+    return toPage<WaitlistSignup>(response.data);
   },
 
   /** GET /admin/makers/pending — the only maker review read in v1. */
