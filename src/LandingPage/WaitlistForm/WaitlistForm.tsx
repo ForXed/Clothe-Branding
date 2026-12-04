@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styles from './WaitlistForm.module.css';
 import { joinWaitlist } from '../../services/waitlistService';
 import { ApiError } from '../../services/apiClient';
+import WaitlistSelect from './WaitlistSelect';
 import type { WaitlistRole, WaitlistSource } from '../../types/waitlist';
 
 const ROLE_OPTIONS: { value: WaitlistRole; label: string }[] = [
@@ -42,6 +43,10 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (!email.trim()) {
+      setFieldError('We need an address to write to.');
+      return;
+    }
     if (status === 'sending') return;
 
     setStatus('sending');
@@ -118,18 +123,12 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({
           <label className={styles.label} htmlFor={`waitlist-role-${source}`}>
             Which side are you on?
           </label>
-          <select
+          <WaitlistSelect
             id={`waitlist-role-${source}`}
-            className={styles.select}
             value={roleInterest}
-            onChange={(event) => setRoleInterest(event.target.value as WaitlistRole)}
-          >
-            {ROLE_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+            options={ROLE_OPTIONS}
+            onChange={(value) => setRoleInterest(value as WaitlistRole)}
+          />
         </div>
       )}
 
