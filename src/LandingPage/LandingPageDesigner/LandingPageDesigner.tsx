@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './LandingPageDesigner.module.css';
 import image3 from '../../assets/image3.jpg';
+import WaitlistForm from '../WaitlistForm/WaitlistForm';
 
 const LandingPageDesigner: React.FC = () => {
   return (
@@ -20,10 +21,19 @@ const LandingPageDesigner: React.FC = () => {
                     <p>Real-time tracking of fabrics and finished goods.</p>
                 </li>
                 <li>
-                    <strong>Global Shipping</strong>
-                    <p>We handle logistics to over 50 countries.</p>
+                    <strong>Delivery, agreed per order</strong>
+                    <p>You and the brand settle the delivery terms before production starts.</p>
                 </li>
             </ul>
+
+            <div className={styles.waitlistBlock}>
+                <h3 className={styles.waitlistHeading}>Not ready to apply yet?</h3>
+                <p className={styles.waitlistCopy}>
+                    Maker places are reviewed by hand and released in small groups. Leave an
+                    address and we will write when the next group opens.
+                </p>
+                <WaitlistForm source="makers" role="MAKER" theme="light" />
+            </div>
         </div>
     </section>
   );
