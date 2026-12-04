@@ -138,6 +138,8 @@
 .ctaButton {
     background: transparent;
     border: none;
+    text-decoration: none;
+    display: inline-block;
     font-family: 'Inter', sans-serif;
     font-size: 1rem;
     font-weight: 600;
