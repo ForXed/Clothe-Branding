@@ -1,8 +1,9 @@
 // src/Transform/Orders/OrderChatView.tsx
 import React, { useEffect, useRef, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import apiClient from "../../services/apiClient";
 import { useOrderChat } from "../../types/useOrderChat";
+import { useAuth } from "../../auth/AuthContext";
 import styles from "./OrderChatView.module.css";
 
 interface NotifyFunction {
@@ -16,6 +17,9 @@ interface OrderChatViewProps {
 const OrderChatView: React.FC<OrderChatViewProps> = ({ notify }) => {
   const { orderId } = useParams<{ orderId: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
+  const backTo = location.pathname.startsWith("/studio") ? "/studio/orders" : "/platform/orders";
 
   const [orderStatus, setOrderStatus] = useState<string>("");
   const [loadingOrder, setLoadingOrder] = useState<boolean>(true);
@@ -46,15 +50,11 @@ const OrderChatView: React.FC<OrderChatViewProps> = ({ notify }) => {
     accessToken,
   });
 
-  // Who am I? (set at login as brutige_user)
+  // Who am I? The session is HttpOnly cookies, so ask the auth context (which
+  // already bootstrapped from GET /authentication/me) instead of localStorage.
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("brutige_user");
-      if (raw) setCurrentUserId(JSON.parse(raw)?.id || "");
-    } catch (e) {
-      console.warn("Failed to parse brutige_user", e);
-    }
-  }, []);
+    if (user?.id) setCurrentUserId(user.id);
+  }, [user]);
 
   // Load the order to know its status (drives the escrow lock)
   useEffect(() => {
@@ -124,7 +124,7 @@ const OrderChatView: React.FC<OrderChatViewProps> = ({ notify }) => {
         <button
           type="button"
           className={styles.secondaryBtn}
-          onClick={() => navigate("/platform/orders")}
+          onClick={() => navigate(backTo)}
         >
           Back to Orders
         </button>
@@ -146,7 +146,7 @@ const OrderChatView: React.FC<OrderChatViewProps> = ({ notify }) => {
           <button
             type="button"
             className={styles.secondaryBtn}
-            onClick={() => navigate("/platform/orders")}
+            onClick={() => navigate(backTo)}
           >
             Back
           </button>
