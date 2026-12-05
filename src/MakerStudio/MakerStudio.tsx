@@ -25,6 +25,7 @@ import ProModal from "./ProModal/ProModal";
 // ✅ NEW: Maker-side B2B flow (incoming briefs + quote/decline in one screen)
 import IncomingBriefs from "../Transform/MakerBriefs/IncomingBriefs";
 import ProductionOrdersView from "../Transform/Orders/ProductionOrdersView";
+import OrderChatView from "../Transform/Orders/OrderChatView";
 
 import useMakerStudio from "../hooks/useMakerStudio";
 import styles from "./MakerStudio.module.css";
@@ -118,6 +119,7 @@ const MakerStudio: React.FC = () => {
         />
             <Route path="orders" element={<ProductionOrdersView />} />
             <Route path="orders/:orderId" element={<OrderView />} />
+            <Route path="orders/:orderId/chat" element={<OrderChatView />} />
             <Route
               path="messages"
               element={
