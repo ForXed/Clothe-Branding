@@ -2,7 +2,7 @@
 export type WaitlistRole = 'BUYER' | 'MAKER' | 'BOTH' | 'UNKNOWN';
 
 /** Where the form was filled in; the API stores it for attribution. */
-export type WaitlistSource = 'landing' | 'makers' | 'pro' | 'footer';
+export type WaitlistSource = 'landing' | 'page' | 'makers' | 'pro' | 'footer';
 
 export interface WaitlistSignup {
   id: string;

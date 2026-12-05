@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import styles from './LandingPageWaitlist.module.css';
 import WaitlistForm from '../WaitlistForm/WaitlistForm';
 
@@ -21,6 +22,10 @@ const LandingPageWaitlist: React.FC = () => {
         </p>
 
         <WaitlistForm source="landing" />
+
+        <p className={styles.direct}>
+          Prefer a page of its own? <Link to="/waitlist">brutige.name.ng/waitlist</Link>
+        </p>
 
         <p className={styles.fineprint}>
           We keep the address, what side you are on and where you joined from. Nothing else,

@@ -56,6 +56,7 @@ import { AuthProvider } from './auth/AuthContext';
 import { RequireAuth } from './auth/RequireAuth';
 import { ADMIN_ROLES, STUDIO_ROLES } from './auth/homePath';
 import OAuthCallback from './pages/OAuthCallback';
+const WaitlistPage = lazy(() => import('./pages/WaitlistPage'));
 import AccountBadge from './auth/AccountBadge';
 import RouteFallback from './pages/RouteFallback';
 import RouteErrorBoundary from './pages/RouteErrorBoundary';
@@ -93,6 +94,7 @@ const AppRoutes: React.FC<AppRoutesProps> = ({
         <Routes>
         {/* Public Landing Page */}
         <Route path="/" element={<LandingPage />} />
+                    <Route path="/waitlist" element={<WaitlistPage />} />
 
         {/* Auth Flow */}
         <Route path="/login" element={<SignInPage notify={notify} />} />
