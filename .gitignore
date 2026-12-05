@@ -26,3 +26,7 @@ docs
 .env
 
 cm.txt
+
+# pm2 logrotate output
+pm2-*.log*
+
