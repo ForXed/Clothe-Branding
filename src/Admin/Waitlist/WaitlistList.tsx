@@ -35,12 +35,13 @@ const roleLabel = (role: string): string => {
 const toCsv = (rows: WaitlistSignup[]): string => {
   const escape = (value: string | null): string =>
     `"${(value ?? "").replace(/"/g, '""')}"`;
-  const header = ["email", "role_interest", "source", "note", "created_at"];
+  const header = ["email", "role_interest", "source", "whatsapp", "note", "created_at"];
   const lines = rows.map((row) =>
     [
       escape(row.email),
       escape(row.roleInterest),
       escape(row.source),
+      escape(row.whatsapp ?? null),
       escape(row.note),
       escape(row.createdAt),
     ].join(","),
@@ -153,6 +154,7 @@ const WaitlistList = () => {
               <div className={styles.rowMeta}>
                 <span>joined {formatDate(row.createdAt)}</span>
                 <span>via {row.source}</span>
+                {row.whatsapp ? <span>WhatsApp {row.whatsapp}</span> : null}
                 {row.note ? <span>“{row.note}”</span> : null}
               </div>
             </div>

@@ -10,6 +10,7 @@ export interface WaitlistSignup {
   roleInterest: WaitlistRole;
   source: string;
   note: string | null;
+  whatsapp?: string | null;
   createdAt: string;
 }
 
@@ -18,6 +19,7 @@ export interface WaitlistInput {
   roleInterest?: WaitlistRole;
   source?: WaitlistSource;
   note?: string;
+  whatsapp?: string | null;
 }
 
 export interface WaitlistResponse {

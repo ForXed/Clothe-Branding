@@ -36,6 +36,7 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({
   note,
 }) => {
   const [email, setEmail] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
   const [roleInterest, setRoleInterest] = useState<WaitlistRole>(role ?? 'BUYER');
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState('');
@@ -54,11 +55,13 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({
     setMessage('');
 
     try {
+      const trimmedWhatsapp = whatsapp.trim();
       const result = await joinWaitlist({
         email,
         roleInterest: role ?? roleInterest,
         source,
         note,
+        ...(trimmedWhatsapp ? { whatsapp: trimmedWhatsapp } : {}),
       });
       setStatus('done');
       setMessage(result.message);
@@ -131,6 +134,23 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({
           />
         </div>
       )}
+
+      <div className={`${styles.field} ${styles.fieldWide}`}>
+        <label className={styles.label} htmlFor={`waitlist-whatsapp-${source}`}>
+          WhatsApp (optional)
+        </label>
+        <input
+          id={`waitlist-whatsapp-${source}`}
+          type="tel"
+          inputMode="tel"
+          className={styles.input}
+          placeholder="+234 801 234 5678"
+          value={whatsapp}
+          onChange={(event) => setWhatsapp(event.target.value)}
+          autoComplete="tel"
+          maxLength={40}
+        />
+      </div>
 
       <button type="submit" className={styles.submit} disabled={status === 'sending'}>
         {status === 'sending' ? 'Adding you…' : 'Join the waitlist'}
