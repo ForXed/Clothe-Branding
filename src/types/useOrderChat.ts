@@ -17,14 +17,14 @@ const getWsUrl = (): string => {
   try {
     const url = new URL(base);
     url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-    url.pathname = "/ws";
+    url.pathname = "/ws/websocket";
     url.search = "";
     return url.toString();
   } catch {
     return base
       .replace(/^https:/, "wss:")
       .replace(/^http:/, "ws:")
-      .replace(/\/api\/v1\/?$/, "/ws");
+      .replace(/\/api\/v1\/?$/, "/ws/websocket");
   }
 };
 
