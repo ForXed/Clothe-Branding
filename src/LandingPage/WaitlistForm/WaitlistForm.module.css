@@ -17,6 +17,11 @@
     min-width: 0;
 }
 
+/* The optional WhatsApp field spans the form rather than squeezing into a column. */
+.fieldWide {
+    grid-column: 1 / -1;
+}
+
 .label {
     font-family: 'Inter', sans-serif;
     font-size: 11px;
