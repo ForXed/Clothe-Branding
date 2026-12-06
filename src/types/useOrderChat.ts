@@ -80,7 +80,7 @@ export const useOrderChat = ({
       heartbeatOutgoing: 10000,
       onConnect: () => {
         setConnectionStatus("connected");
-        client.subscribe(`/topic/orders/${orderId}/messages`, (message: IMessage) => {
+        client.subscribe(`/topic/orders/${orderId}`, (message: IMessage) => {
           try {
             const incoming: OrderMessage = JSON.parse(message.body);
             setMessages((prev) =>
