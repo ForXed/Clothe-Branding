@@ -17,14 +17,14 @@ const getWsUrl = (): string => {
   try {
     const url = new URL(base);
     url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-    url.pathname = "/ws/websocket";
+    url.pathname = "/ws";
     url.search = "";
     return url.toString();
   } catch {
     return base
       .replace(/^https:/, "wss:")
       .replace(/^http:/, "ws:")
-      .replace(/\/api\/v1\/?$/, "/ws/websocket");
+      .replace(/\/api\/v1\/?$/, "/ws");
   }
 };
 
@@ -53,7 +53,10 @@ export const useOrderChat = ({
     orderChatService
       .getMessages(orderId)
       .then((data) => {
-        if (!cancelled) setMessages(data);
+        // The API pages newest-first, so page zero reads top-down as the most recent
+          // message. The room reads like a conversation, oldest at the top, and a
+          // live arrival is appended at the end - so flip the fetched page once.
+          if (!cancelled) setMessages([...data].reverse());
       })
       .catch((err: any) => {
         if (!cancelled)
