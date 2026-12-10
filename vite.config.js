@@ -25,7 +25,7 @@ export default defineConfig({
           if (!id.includes('node_modules')) return undefined
           // Anchored to the package segment so scoped packages that merely contain
           // "/react/" in their path (@emotion/react, @headlessui/react) stay in vendor.
-          if (/[\\/]node_modules[\\/]react(-dom|-router(-dom)?)?[\\/]/.test(id)) {
+          if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|use-sync-external-store)[\\/]/.test(id)) {
             return 'react'
           }
           return 'vendor'
