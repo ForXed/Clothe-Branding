@@ -1,3 +1,1 @@
-# Cloudflare Pages: the SPA owns every path, so unknown routes return index.html
-# instead of a 404 (deep links like /platform/orders/<id> must survive a reload).
-/*    /index.html   200
+/* /index.html 200
